@@ -2,6 +2,7 @@ package com.notebook.controller;
 
 import com.notebook.common.PageResult;
 import com.notebook.common.Result;
+import com.notebook.dto.BatchMoveDTO;
 import com.notebook.dto.NoteDTO;
 import com.notebook.dto.NoteQueryDTO;
 import com.notebook.entity.Note;
@@ -80,11 +81,8 @@ public class NoteController {
     }
     
     @PostMapping("/batch/move")
-    public Result<Void> batchMove(@RequestBody Map<String, Object> body) {
-        @SuppressWarnings("unchecked")
-        List<Long> ids = (List<Long>) body.get("ids");
-        Long categoryId = ((Number) body.get("categoryId")).longValue();
-        noteService.batchMoveCategory(ids, categoryId);
+    public Result<Void> batchMove(@Valid @RequestBody BatchMoveDTO dto) {
+        noteService.batchMoveCategory(dto.getIds(), dto.getCategoryId());
         return Result.success("批量移动成功", null);
     }
     
